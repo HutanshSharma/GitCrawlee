@@ -1,3 +1,5 @@
+from .utils import parse_number
+
 def extract(soup):
     issues = {"open": 0, "closed": 0}
 
@@ -10,6 +12,6 @@ def extract(soup):
 
         key = title.get_text(strip=True).lower()
         if key in issues:
-            issues[key] = int(count.get_text(strip=True))
+            issues[key] = int(parse_number(count.get_text(strip=True)))
 
     return issues

@@ -16,11 +16,11 @@ def extract(soup):
     search_root = soup
     for tag in search_root.select("a[href*='/pulls']"):
         text = tag.get_text(" ", strip=True)
-        match = re.search(r"\d+", text)
+        match = re.search(r"[\d,]+", text)
         if not match:
             continue
 
-        count = int(match.group())
+        count = int(parse_number(match.group()))
 
         if "Open" in text:
             pulls["open"] = count
