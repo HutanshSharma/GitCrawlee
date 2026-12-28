@@ -1,6 +1,6 @@
 # GitCrawlee
 
-GitCrawlee is a GitHub profile & repository analyzer. Enter any GitHub username and it crawls the public profile, then visualizes repositories, languages, activity, issues/PRs, repo "pulse", file structure, and the rendered README — all in an interactive dashboard.
+GitCrawlee is a GitHub profile & repository analyzer. Enter any GitHub username and it crawls the public profile, then visualizes repositories, languages, activity, issues/PRs, repo "pulse", file structure, and the rendered README : all in an interactive dashboard.
 
 Because the data is scraped live from GitHub's web UI (no API token required), it works on any public profile without authentication.
 
@@ -8,18 +8,18 @@ Because the data is scraped live from GitHub's web UI (no API token required), i
 
 ## Features
 
-- **Profile overview** — followers, following, stars, languages, recent activity.
-- **Dashboard charts** — language distribution, activity over time, top starred repos, recency-vs-stars scatter, commit-frequency trend, language radar.
+- **Profile overview** : followers, following, stars, languages, recent activity.
+- **Dashboard charts** : language distribution, activity over time, top starred repos, recency-vs-stars scatter, commit-frequency trend, language radar.
 - **Per-repository deep dive** with tabs:
-  - **Overview** — stars/forks/watchers/branches, topics, quick stats.
-  - **Languages** — doughnut + polar breakdown.
-  - **File Structure** — interactive folder explorer (built from the repo archive).
-  - **Activity** — commit trend & daily commits.
-  - **Issues & PRs** — open/closed comparisons.
-  - **Pulse** — recent discussions, merges, additions/deletions.
-  - **Analytics** — a computed **Repository Health Score** (activity, consistency, language diversity, community, maintenance, documentation).
-  - **Readme** — the repository's README rendered as GitHub-style Markdown.
-- **Search** — filter all repositories by keyword or primary language.
+  - **Overview** : stars/forks/watchers/branches, topics, quick stats.
+  - **Languages** : doughnut + polar breakdown.
+  - **File Structure** : interactive folder explorer (built from the repo archive).
+  - **Activity** : commit trend & daily commits.
+  - **Issues & PRs** : open/closed comparisons.
+  - **Pulse** : recent discussions, merges, additions/deletions.
+  - **Analytics** : a computed **Repository Health Score** (activity, consistency, language diversity, community, maintenance, documentation).
+  - **Readme** : the repository's README rendered as GitHub-style Markdown.
+- **Search** : filter all repositories by keyword or primary language.
 
 ---
 
@@ -42,7 +42,7 @@ Because the data is scraped live from GitHub's web UI (no API token required), i
 
 ```mermaid
 flowchart LR
-    subgraph Client["Browser — React SPA (Vite :5173)"]
+    subgraph Client["Browser : React SPA (Vite :5173)"]
         UI["Pages, Charts & README preview"]
     end
     subgraph Server["FastAPI (Uvicorn :5000)"]
@@ -90,7 +90,7 @@ sequenceDiagram
     participant GH as GitHub
     U->>A: Click a repository card
     A->>A: navigate to /loading
-    Note over A,API: Promise.all — 7 requests in parallel
+    Note over A,API: Promise.all : 7 requests in parallel
     A->>API: GET /repo, /pulls, /issues, /pulse,<br/>/commits, /repo-structure, /readme
     API->>GH: Selenium scrape + raw/zip fetch
     GH-->>API: HTML / Markdown / archive
@@ -103,21 +103,21 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-    Home["/ — HomePage"] -->|"enter username → GET /profile"| Dash["/dashboard — Dashboard"]
-    Dash -->|"Start Searching → GET /home (all repos)"| Repos["/repos — Search"]
-    Dash -->|"click repo"| Detail["/repo/:name — RepoDetail"]
+    Home["/ : HomePage"] -->|"enter username → GET /profile"| Dash["/dashboard : Dashboard"]
+    Dash -->|"Start Searching → GET /home (all repos)"| Repos["/repos : Search"]
+    Dash -->|"click repo"| Detail["/repo/:name : RepoDetail"]
     Repos -->|"click repo"| Detail
     Detail -->|"back"| Dash
     Detail -->|"back"| Repos
     Home -.->|"reset state"| Home
 
-    Loading["/loading — interstitial"]
+    Loading["/loading : interstitial"]
     Dash -.-> Loading
     Repos -.-> Loading
     Loading -.-> Detail
 ```
 
-> Routes other than `/` are guarded — navigating directly (or refreshing) without the required state redirects back to the home page.
+> Routes other than `/` are guarded : navigating directly (or refreshing) without the required state redirects back to the home page.
 
 ---
 
@@ -127,7 +127,7 @@ flowchart TD
 
 - **Python 3.10+**
 - **Node.js 18+** (npm)
-- **Google Chrome** installed — Selenium controls it in headless mode (the matching driver is downloaded automatically by `webdriver-manager`).
+- **Google Chrome** installed : Selenium controls it in headless mode (the matching driver is downloaded automatically by `webdriver-manager`).
 - **Git**
 
 ### 1. Clone
